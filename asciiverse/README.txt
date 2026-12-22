@@ -20,10 +20,11 @@ so on its own start screen (motd.txt), and LICENSE is that licence's text.
 Running it
 ----------
 
-Start ./edigotia in a terminal of at least 80x24. It reads its screens
-from cuss/ beside the program. Your world and cities are saved in
-$XDG_STATE_HOME/edigotia (usually ~/.local/state/edigotia), or in
-~/Library/Application Support/edigotia on macOS.
+Start ./edigotia (edigotia.exe on Windows) in a terminal of at least
+80x24. It reads its screens from cuss/ beside the program. Your world and
+cities are saved in $XDG_STATE_HOME/edigotia (usually
+~/.local/state/edigotia), in ~/Library/Application Support/edigotia on
+macOS, or in %APPDATA%\edigotia on Windows.
 
 On the first screen: G generates a world, N founds a new city in it, L
 loads a saved city, H opens the help. In the city, the number keys open

@@ -52,13 +52,37 @@ static void make_dirs(const std::string& path)
     }
   }
 }
+#else
+// Asciiverse, Windows: the same, with the program's folder from Windows and
+// the saves in %APPDATA%\edigotia.
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <direct.h>
+#include <cstdlib>
+
+static std::string exe_dir()
+{
+  char buf[MAX_PATH];
+  DWORD n = GetModuleFileNameA(NULL, buf, sizeof(buf));
+  if (n == 0 || n >= sizeof(buf)) {
+    return "";
+  }
+  std::string p(buf, n);
+  size_t slash = p.find_last_of("\\/");
+  return (slash == std::string::npos ? "" : p.substr(0, slash));
+}
 #endif
 
 /* Asciiverse: when the game's files (cuss/, motd.txt, art.txt) are beside the
  * program, it reads them from there, wherever it was started, and keeps its
  * saves in the player's own folder: $XDG_STATE_HOME/edigotia (usually
- * ~/.local/state/edigotia), or ~/Library/Application Support/edigotia on
- * macOS. Started from the source folder, it uses save/ there as before.
+ * ~/.local/state/edigotia), ~/Library/Application Support/edigotia on
+ * macOS, or %APPDATA%\edigotia on Windows. Started from the source folder, it uses save/ there as before.
  */
 bool set_directories()
 {
@@ -83,6 +107,17 @@ bool set_directories()
 #endif
     if (!state.empty()) {
       make_dirs(state);
+      SAVE_DIR = state + "/";
+    }
+  }
+#else
+  std::string dir = exe_dir();
+  if (!dir.empty() && directory_exists(dir + "/cuss") &&
+      _chdir(dir.c_str()) == 0) {
+    const char* appdata = getenv("APPDATA");
+    if (appdata && *appdata) {
+      std::string state = std::string(appdata) + "/edigotia";
+      _mkdir(state.c_str());
       SAVE_DIR = state + "/";
     }
   }

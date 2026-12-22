@@ -28,12 +28,13 @@ upstream's `master` at `9beda6f` (2015-06-23), with its full history of
 
 ## Ours
 
-- **Folders** (`globals.cpp`, `main.cpp`; not on Windows): when `cuss/`
-  is beside the program, the game reads `cuss/`, `motd.txt` and `art.txt`
-  from there, wherever it is started, and keeps its world and cities in
-  the player's own folder: `$XDG_STATE_HOME/edigotia` (usually
-  `~/.local/state/edigotia`), or `~/Library/Application Support/edigotia`
-  on macOS. Started from the source folder, it uses `save/` there as
+- **Folders** (`globals.cpp`, `main.cpp`): when `cuss/` is beside the
+  program, the game reads `cuss/`, `motd.txt` and `art.txt` from there,
+  wherever it is started, and keeps its world and cities in the player's
+  own folder: `$XDG_STATE_HOME/edigotia` (usually
+  `~/.local/state/edigotia`), `~/Library/Application Support/edigotia`
+  on macOS, or `%APPDATA%\edigotia` on Windows (since
+  v20150623-av.7). Started from the source folder, it uses `save/` there as
   before. The folders are set before the game data is initialised.
 - `LICENSE`: the GPL-3.0 text, as named on the start screen.
 - `race.cpp`, `race.h`, `race_data.cpp`, `interface.cpp`,
@@ -90,3 +91,20 @@ Bugs in Whales' code found along the way (v20150623-av.4):
   catalog preview, with hub's castrec.
 - `.github/workflows/release.yml`: static musl Linux (x86-64, ARM64) in
   Alpine and macOS (x86-64, ARM64), on a pushed tag.
+
+## Windows (since v20150623-av.7)
+
+- `edigotia-<target>.zip` for Windows x64 and ARM64
+  (`x86_64-pc-windows-gnu`, `aarch64-pc-windows-gnu`): `edigotia.exe` at
+  the top with `cuss/`, `motd.txt` and `art.txt` beside it. Built in MSYS2
+  with clang by `asciiverse/build.sh`, against PDCurses 3.9
+  (`asciiverse/win-pdcurses.sh`, pinned by its commit), which draws in the
+  Windows console, linked statically.
+- Upstream's Windows code includes `catacurse.h`, Cataclysm's own curses,
+  which is not in the source. `asciiverse/win/catacurse.h` stands in for it
+  with PDCurses; it turns the game's line-drawing glyphs (ncurses'
+  alternate-character-set bit on a line letter) into PDCurses' own for the
+  two calls that draw them. `asciiverse/win/ncurses.h` gives `keys.cpp` its
+  header.
+- Both macOS builds run on the Intel runner (the arm64 runners were often
+  not available; the build cross-compiles).
