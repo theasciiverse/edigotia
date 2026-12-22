@@ -36,11 +36,12 @@ upstream's `master` at `9beda6f` (2015-06-23), with its full history of
   on macOS. Started from the source folder, it uses `save/` there as
   before. The folders are set before the game data is initialised.
 - `LICENSE`: the GPL-3.0 text, as named on the start screen.
-- `race.cpp`, `race.h`, `race_data.cpp`: the lists of city-name parts
-  ended with a plain `0`, an `int`, read back as a 64-bit `char*`; on
-  Linux ARM and Intel Macs the upper half was not zero and the game
-  stopped (SIGSEGV) as it started. The lists end with a null pointer
-  now, and the function's named argument is a `const char*`, since
+- `race.cpp`, `race.h`, `race_data.cpp`, `interface.cpp`,
+  `interface.h`: the lists of city-name parts and of menu items ended
+  with a plain `0`, an `int`, read back as a 64-bit `char*`; on Linux ARM
+  and Intel Macs the upper half was not zero and the game stopped
+  (SIGSEGV) as it started. The lists end with a null pointer now, and the
+  functions' named argument before them is a `const char*`, since
   `va_start` after a `std::string` is undefined.
 
 ## Diplomacy and war (v20150623-av.2 on)

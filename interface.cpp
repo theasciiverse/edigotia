@@ -58,7 +58,7 @@ bool Interface::init()
 "Save & Quit",
 "Quit without saving",
 "About",
-0
+(char*)NULL
 );
 
   add_menu(MENU_MINISTERS, "Ministers",
@@ -69,13 +69,13 @@ bool Interface::init()
 "Mines & Minerals",
 "Morale",
 "Trade",
-0
+(char*)NULL
 );
 
   add_menu(MENU_BUILDINGS, "Buildings",
 "Status",
 "Build",
-0
+(char*)NULL
 );
 
   add_menu(MENU_WORLD, "World",
@@ -83,13 +83,13 @@ bool Interface::init()
 "Diplomacy",
 "Military",
 "Realm",
-0
+(char*)NULL
 );
 
   add_menu(MENU_HELP, "Help",
 "Index",
 "Search",
-0
+(char*)NULL
 );
 
   set_menu_str();
@@ -4793,7 +4793,7 @@ std::vector<std::string> Interface::get_menu_options(Menu_id item)
 }
 */
 
-bool Interface::add_menu(Menu_id id, std::string name, ...)
+bool Interface::add_menu(Menu_id id, const char* name, ...)
 {
   int length = tagless_length(name) + 3;  // +3 for "1: "
 /*

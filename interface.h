@@ -218,7 +218,7 @@ private:
 // Adds a menu to the menu bar.  Returns false if there's no room for it.
 // The variadic parameters are a null-terminated set of strings; each one is an
 // option in this menu.
-  bool add_menu(Menu_id id, std::string name, ...);
+  bool add_menu(Menu_id id, const char* name, ...);
 // Sets the string to be stored in the menu bar
   void set_menu_str();
 
