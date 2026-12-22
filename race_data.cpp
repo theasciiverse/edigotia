@@ -47,13 +47,13 @@ Race_datum* Race_data[RACE_MAX];
  */
 
 #define _city_name_start(...) \
-  Race_data[cur_id]->add_city_names("start", __VA_ARGS__, 0)
+  Race_data[cur_id]->add_city_names("start", __VA_ARGS__, (char*)NULL)
 
 #define _city_name_middle(...) \
-  Race_data[cur_id]->add_city_names("middle", __VA_ARGS__, 0)
+  Race_data[cur_id]->add_city_names("middle", __VA_ARGS__, (char*)NULL)
 
 #define _city_name_end(...) \
-  Race_data[cur_id]->add_city_names("end", __VA_ARGS__, 0)
+  Race_data[cur_id]->add_city_names("end", __VA_ARGS__, (char*)NULL)
 
 #define _base_combat(n) \
   Race_data[cur_id]->base_combat = (n)

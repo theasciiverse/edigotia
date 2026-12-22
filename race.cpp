@@ -63,7 +63,7 @@ Race_datum::~Race_datum()
 {
 }
 
-void Race_datum::add_city_names(std::string pos, ...)
+void Race_datum::add_city_names(const char* pos, ...)
 {
   std::string fixed_pos = no_caps( trim( pos ) );
   std::vector<std::string>* names;

@@ -93,7 +93,7 @@ struct Race_datum
 
 // pos is "start" "middle" or "end" and indicates where to put it.
 // The rest is a null-terminated list of C strings
-  void add_city_names(std::string pos, ...);
+  void add_city_names(const char* pos, ...);
   std::string get_city_name();
 
   std::string generate_help_text();
